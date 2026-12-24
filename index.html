@@ -221,6 +221,9 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .rh div{display:flex;gap:10px}
 .rh button{width:52px;height:52px;border:2px solid var(--ink);border-radius:var(--r);background:none;color:var(--ink);font:700 22px/1 Montserrat,sans-serif;transition:background .2s,color .2s}
 .rh button:hover{background:var(--ink);color:#0b0b0b}
+#resenas h2{margin-bottom:26px}
+.nt p{display:flex;align-items:center;gap:18px}.nt strong{flex:none;font:400 clamp(72px,9vw,124px)/1.05 var(--d);color:var(--y)}.nt span{max-width:240px;font-weight:650}
+.g{margin-top:clamp(56px,7vw,96px)}.g h3{font-size:clamp(32px,4vw,52px)}
 .rr{display:flex;gap:clamp(28px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .rr::-webkit-scrollbar{display:none}
 .rr li{flex:0 0 min(84%,500px);scroll-snap-align:start;border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:18px}
@@ -228,7 +231,26 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .rr b{margin-top:auto;font-size:15px}.rr b span{display:block;color:var(--mute);font-weight:500}
 </style>
 <section id="resenas"><div class="wrap">
-<div class="rh"><h2>Lo que escriben en Google</h2><div><button id="rp" aria-label="Reseña anterior">‹</button><button id="rn" aria-label="Reseña siguiente">›</button></div></div>
+<h2>Lo que dicen los socios</h2>
+<div class="rh nt"><p><strong>4,86</strong><span>de 5, promedio de la encuesta a nuestros primeros 15 socios</span></p><div><button data-r="rs" data-d="-1" aria-label="Opinión anterior">‹</button><button data-r="rs" data-d="1" aria-label="Opinión siguiente">›</button></div></div>
+<ul class="rr" id="rs" tabindex="0" aria-label="Encuesta a los primeros 15 socios">
+<li><p>Excelente gimnasio, muy buen ambiente y máquinas en perfecto estado.</p><b>Martín G.<span>Nos puntuó con 5,0 de 5</span></b></li>
+<li><p>Me encanta entrenar acá. Los profes siempre están atentos y te ayudan con todo.</p><b>Sofía R.<span>Nos puntuó con 4,8 de 5</span></b></li>
+<li><p>Muy buena atención, limpieza y variedad de máquinas. Súper recomendable.</p><b>Lucas M.<span>Nos puntuó con 5,0 de 5</span></b></li>
+<li><p>Buen gimnasio, tiene todo lo necesario para entrenar. A veces hay bastante gente.</p><b>Camila D.<span>Nos puntuó con 4,7 de 5</span></b></li>
+<li><p>Hace meses que entreno y estoy muy conforme. Excelente ambiente.</p><b>Nicolás F.<span>Nos puntuó con 5,0 de 5</span></b></li>
+<li><p>Los entrenadores son unos genios, siempre predispuestos a ayudarte.</p><b>Agustina P.<span>Nos puntuó con 4,9 de 5</span></b></li>
+<li><p>Muy buenas instalaciones y buenos precios. Mejoraría un poco la ventilación.</p><b>Tomás B.<span>Nos puntuó con 4,5 de 5</span></b></li>
+<li><p>De los mejores gimnasios a los que fui. Todo impecable.</p><b>Valentina C.<span>Nos puntuó con 5,0 de 5</span></b></li>
+<li><p>Buenas máquinas, buen espacio y gente copada. Lo recomiendo.</p><b>Franco L.<span>Nos puntuó con 4,8 de 5</span></b></li>
+<li><p>Arranqué hace poco y la verdad que superó mis expectativas.</p><b>Julieta S.<span>Nos puntuó con 5,0 de 5</span></b></li>
+<li><p>Muy completo, buenos horarios y buena atención.</p><b>Mateo A.<span>Nos puntuó con 4,6 de 5</span></b></li>
+<li><p>Excelente lugar para entrenar, siempre limpio y ordenado.</p><b>Martina V.<span>Nos puntuó con 5,0 de 5</span></b></li>
+<li><p>Muy buena experiencia. Los profes te hacen sentir cómodo desde el primer día.</p><b>Joaquín E.<span>Nos puntuó con 4,9 de 5</span></b></li>
+<li><p>Me gusta mucho el ambiente y la variedad de equipos. Volvería a elegirlo.</p><b>Abril N.<span>Nos puntuó con 4,7 de 5</span></b></li>
+<li><p>Excelente relación precio-calidad. Muy recomendable para cualquier nivel.</p><b>Benjamín T.<span>Nos puntuó con 5,0 de 5</span></b></li>
+</ul>
+<div class="rh g"><h3>También en Google</h3><div><button data-r="rr" data-d="-1" aria-label="Reseña anterior">‹</button><button data-r="rr" data-d="1" aria-label="Reseña siguiente">›</button></div></div>
 <ul class="rr" id="rr" tabindex="0" aria-label="Reseñas de Google">
 <li><p>Impecable! Es un gimnasio donde se puede entrenar con tranquilidad. Muy cuidado. Todo el equipamiento es de excelente calidad y con buen mantenimiento. La limpieza y ventilación un 10.</p><b>Paula Corvera<span>5 estrellas en Google</span></b></li>
 <li><p>Excelente gym, atendido por sus dueños</p><b>German Cancelarich<span>5 estrellas en Google</span></b></li>
@@ -249,6 +271,7 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .fq summary::after{content:"+";font:400 26px/1 var(--d);color:var(--y)}.fq[open] summary::after{content:"\2212"}
 .fq summary:hover{color:var(--y)}
 .fq p{padding:0 40px 24px 0;color:var(--mute);max-width:660px}
+@media(max-width:600px){.nt div{display:none}.g div{display:none}}
 @media(max-width:860px){#preguntas .wrap{grid-template-columns:1fr}}
 </style>
 <section id="preguntas"><div class="wrap"><h2>Antes de venir</h2><div>
@@ -326,8 +349,7 @@ const setMode=u=>{
 $('#t1').onclick=()=>setMode(true);$('#tc').onclick=()=>setMode(false);setMode(true);
 
 /* ---------- Reseñas ---------- */
-const rr=$('#rr'),go=d=>rr.scrollBy({left:d*(rr.firstElementChild.offsetWidth+40),behavior:reduce?'auto':'smooth'});
-$('#rp').onclick=()=>go(-1);$('#rn').onclick=()=>go(1);
+$$('[data-r]').forEach(b=>b.onclick=()=>{const l=$('#'+b.dataset.r),step=l.children[1].offsetLeft-l.children[0].offsetLeft;l.scrollBy({left:b.dataset.d*step,behavior:reduce?'auto':'smooth'})});
 
 /* ---------- Barra superior y barra de acción en celular ---------- */
 const chrome=()=>{$('#nav').classList.toggle('s',scrollY>innerHeight*.6);$('#bar').classList.toggle('on',scrollY>innerHeight*.6)};
