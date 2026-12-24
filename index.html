@@ -70,25 +70,26 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 @keyframes llega{from{transform:scale(1.12)}}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.66),rgba(11,11,11,.18) 24%,rgba(11,11,11,.62) 52%,rgba(11,11,11,.96) 86%)}
 .hero{position:relative;width:100%;padding-bottom:clamp(26px,5vh,56px)}
-.hero h1{font-size:clamp(50px,7.8vw,120px);line-height:1.24;max-width:11em}
+.hero h1{font-size:clamp(42px,5.6vw,86px);line-height:1.22;max-width:12em}
+.hero h1 span{display:block;font-size:1.75em;line-height:1.1;white-space:nowrap}
 .hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-top:20px}
 .hero p{max-width:470px;text-wrap:pretty;font-size:clamp(16px,1.5vw,19px)}
-.hero p b{display:block;margin-top:8px;font-weight:750;color:var(--y)}
+.hero p b{display:block;text-wrap:balance;margin-top:8px;font-weight:750;color:var(--y)}
 .act{display:flex;gap:12px;flex-wrap:wrap}
 .stamp{position:absolute;right:clamp(18px,4vw,56px);top:96px;width:clamp(96px,12vw,160px);aspect-ratio:1}
 .stamp svg{width:100%;animation:spin 24s linear infinite}
 .stamp img{position:absolute;inset:0;margin:auto;width:50%;height:50%;object-fit:contain;transform:translateY(-5%)}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:600px){.act{width:100%;display:grid}.hero{padding-bottom:22px}.stamp{top:78px}.hero h1{font-size:clamp(42px,13.6vw,64px)}}
-@media(max-height:600px){.stamp{display:none}}
+@media(max-width:600px){.act{width:100%;display:grid}.hero{padding-bottom:22px}.stamp{top:78px}.hero h1{font-size:clamp(32px,10.2vw,48px)}}
+@media(max-height:600px),(max-width:600px) and (max-height:720px){.stamp{display:none}}
 </style>
 <section id="inicio">
 <img src="img/salon.webp" srcset="img/salon-m.webp 1100w, img/salon.webp 1440w" sizes="(max-width:760px) 133vh, 100vw" width="1440" height="1080" fetchpriority="high" alt="Salón de musculación de Iron House, con máquinas blancas, discos y peso libre">
 <div class="shade"></div>
 <div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text font-family="Montserrat" font-weight="800" font-size="8.6" fill="#f5d547"><textPath href="#c" textLength="248" lengthAdjust="spacing">MUSCLE &amp; POWER · SINCE '25 · LOMAS ·</textPath></text></svg><img src="img/logo.webp" width="282" height="360" alt=""></div>
 <div class="hero"><div class="wrap">
-<h1>El gimnasio de Lomas que atienden sus dueños</h1>
-<div class="row"><p>Musculación y cardio en Av. Hipólito Yrigoyen 9806. Te armamos el plan y te acompañamos en sala.<b>Desde $40.000 por mes, con el semestral en 1 pago.</b></p>
+<h1><span>Sin excusas.</span> Empezá el 2027 con tu mejor versión.</h1>
+<div class="row"><p>Gimnasio de musculación y cardio en Lomas de Zamora, atendido por sus dueños. Te armamos el plan y te acompañamos en sala.<b>Desde $40.000 por mes, con el semestral en 1 pago.</b></p>
 <div class="act"><a class="btn y wa" data-m="Hola! Quiero pasar a conocer Iron House. ¿Cuándo puedo ir?" href="https://wa.me/5491128249352">Quiero conocer la sede</a><a class="btn o" href="#planes">Ver precios</a></div></div>
 </div></div></section>
 
