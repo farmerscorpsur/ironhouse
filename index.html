@@ -386,7 +386,7 @@ if('IntersectionObserver'in window){
 /* ---------- Video de la sede: arranca cuando se ve y se frena cuando no ----------
    Si el telefono no deja reproducir solo (modo ahorro de bateria), quedan los controles comunes. */
 function video(){
- const v=$('#vd'),b=$('#vb');let off=false,vis=false;v.muted=true;
+ const v=$('#vd'),b=$('#vb');let off=false,vis=false;v.muted=true;v.controls=false;
  const play=()=>{const p=v.play();if(p)p.then(()=>{v.controls=false;b.hidden=false},e=>{if(e.name==='NotAllowedError'){v.controls=true;b.hidden=true}})};
  b.onclick=()=>{off=!off;b.textContent=off?'Reproducir':'Pausar';off?v.pause():play()};
  /* Safari exige que el servidor mande el video por partes. Si falla, se baja entero y se reproduce igual. */
