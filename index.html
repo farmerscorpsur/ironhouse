@@ -30,7 +30,7 @@
 :root{color-scheme:dark;--bg:#0b0b0b;--bg2:#151514;--ink:#ede8dd;--mute:#aaa498;--y:#f5d547;--line:#2e2d2a;--r:6px;--d:Anton,Impact,"Arial Narrow",sans-serif;--gap:clamp(88px,12vw,168px)}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:500 17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.55 Montserrat,system-ui,sans-serif;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}a{color:inherit}ul{list-style:none;padding:0}
 a,button,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.08;text-transform:uppercase;text-wrap:balance}
@@ -38,9 +38,9 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;border-radius:var(--r);border:2px solid transparent;font:750 16px/1.2 Montserrat,sans-serif;text-decoration:none;text-align:center;transition:background .2s,color .2s,transform .2s}
 .btn:active{transform:scale(.97)}
-.y{background:var(--y);color:#0b0b0b}.y:hover{background:#ffe98a}
-.o{border-color:currentColor;background:none;color:var(--ink)}.o:hover{background:var(--ink);color:#0b0b0b}
-.k{background:#0b0b0b;color:var(--ink)}.k:hover{background:#33312c}
+.y{background:var(--y);color:#0b0b0b}
+.o{border-color:currentColor;background:none;color:var(--ink)}
+.k{background:#0b0b0b;color:var(--ink)}
 :focus-visible{outline:3px solid var(--y);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -69,7 +69,7 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 <style>
 #inicio{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;padding-top:100px}
 #inicio>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;animation:llega 1.6s cubic-bezier(.16,1,.3,1) both}
-@keyframes llega{from{transform:scale(1.12)}}
+@keyframes llega{from{transform:scale(1.12)}to{transform:none}}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.66),rgba(11,11,11,.18) 24%,rgba(11,11,11,.62) 52%,rgba(11,11,11,.96) 86%)}
 .hero{position:relative;width:100%;padding-bottom:clamp(26px,5vh,56px)}
 .hero h1{font-size:clamp(42px,5.6vw,86px);line-height:1.22;max-width:12em}
@@ -80,16 +80,17 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .hero p b{display:block;text-wrap:balance;margin-top:8px;font-weight:750;color:var(--y)}
 .act{display:flex;gap:12px;flex-wrap:wrap}
 .stamp{position:absolute;right:clamp(18px,4vw,56px);top:96px;width:clamp(96px,12vw,160px);aspect-ratio:1}
-.stamp svg{width:100%;animation:spin 24s linear infinite}
-.stamp img{position:absolute;inset:0;margin:auto;width:50%;height:50%;object-fit:contain;transform:translateY(-5%)}
-@keyframes spin{to{transform:rotate(360deg)}}
+.stamp .aro{width:100%;height:auto;animation:spin 24s linear infinite}
+.off .aro{animation-play-state:paused}
+.stamp img+img{position:absolute;inset:0;margin:auto;width:50%;height:50%;object-fit:contain;transform:translateY(-5%)}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:600px){.act{width:100%;display:grid}.hero{padding-bottom:22px}.stamp{top:78px}.hero h1{font-size:clamp(32px,10.2vw,48px)}}
 @media(max-height:600px),(max-width:600px) and (max-height:720px){.stamp{display:none}}
 </style>
 <section id="inicio">
 <img src="img/salon.webp" srcset="img/salon-m.webp 1100w, img/salon.webp 1440w" sizes="(max-width:760px) 133vh, 100vw" width="1440" height="1080" fetchpriority="high" alt="Salón de musculación de Iron House, con máquinas blancas, discos y peso libre">
 <div class="shade"></div>
-<div class="stamp" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text font-family="Montserrat" font-weight="800" font-size="8.6" fill="#f5d547"><textPath href="#c" textLength="248" lengthAdjust="spacing">MUSCLE &amp; POWER · SINCE '25 · LOMAS ·</textPath></text></svg><img src="img/logo.webp" width="282" height="360" alt=""></div>
+<div class="stamp" aria-hidden="true"><img class="aro" src="img/sello.svg" width="200" height="200" alt=""><img src="img/logo.webp" width="282" height="360" alt=""></div>
 <div class="hero"><div class="wrap">
 <h1><small>Gimnasio en Lomas de Zamora</small> <span>Sin excusas.</span> Empezá el 2027 con tu mejor versión.</h1>
 <div class="row"><p>Gimnasio de musculación y cardio en Lomas de Zamora, atendido por sus dueños. Te armamos el plan y te acompañamos en sala.<b>Desde $39.999 por mes, con el semestral en 1 pago.</b></p>
@@ -97,28 +98,64 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 </div></div></section>
 
 <style>
-#sede{padding-top:var(--gap)}
-#sede h2{margin-bottom:clamp(28px,4vw,52px)}
-#sede figure{overflow:hidden}
-#sede figure img{width:100%;height:100%;object-fit:cover}
-#sede h3{font-size:clamp(34px,4vw,56px);margin-bottom:10px}
-#sede .tx p{max-width:420px;font-size:clamp(17px,1.5vw,19px)}
-.f1{height:clamp(300px,60vw,78vh)}
-.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding-top:clamp(48px,7vw,104px);align-items:start}
-.duo .p1{aspect-ratio:4/5}.duo .p2{aspect-ratio:4/3;margin-top:clamp(0px,9vw,130px)}
-.duo .tx{padding-top:22px}
-@media(max-width:760px){.duo{grid-template-columns:1fr;gap:52px}.duo .p2{margin-top:0}}
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
- #sede figure img{animation:acerca linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
- @keyframes acerca{from{transform:scale(1.18)}to{transform:scale(1)}}}}
+/* Recorrido: el scroll pasa los cuadros de un video real de la sede.
+   Sin JavaScript o con "reducir movimiento" queda el video comun, con sus controles. */
+#sede{position:relative;scroll-margin-top:-84px;padding-top:var(--gap)}
+.pin .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:center}
+.cuad{position:relative;width:min(100%,420px);background:var(--bg2);overflow:hidden}
+.cuad img,.cuad canvas,.cuad video{display:block;width:100%;height:100%;object-fit:cover}
+.cuad canvas,.js .cuad video{display:none}
+.cap{display:grid;gap:36px}
+.cap h2,.cap h3{font-size:clamp(46px,6.4vw,96px);margin-bottom:12px}
+.cap p{max-width:440px;font-size:clamp(17px,1.5vw,20px)}
+.cap a{display:inline-block;padding:12px 0;font-weight:700;text-underline-offset:6px;text-decoration-color:var(--y);text-decoration-thickness:2px}
+.cuad>img{position:absolute;top:0;left:0}
+html:not(.js) .cuad>img{display:none}
+.js #sede{height:480vh;padding:0}
+.js .pin{position:-webkit-sticky;position:sticky;top:0;height:100vh;overflow:hidden}
+.js .pin .wrap{height:100vh;padding-top:72px;box-sizing:border-box}
+.js .cuad{width:auto;height:calc(100vh - 120px);max-height:900px}
+.js .cuad>img{position:static;width:auto;aspect-ratio:600/1066}
+.js .cuad canvas{display:block;position:absolute;top:0;left:0;opacity:0}
+.js .cuad canvas.on{opacity:1}
+.js .cap{position:relative;height:420px}
+.js .cap li{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%) translateY(24px);opacity:0;visibility:hidden;transition:opacity .35s,transform .5s cubic-bezier(.16,1,.3,1),visibility .35s}
+.js .cap li.ve{transform:translateY(-50%);opacity:1;visibility:visible}
+@media(max-width:760px){
+ .pin .wrap{grid-template-columns:minmax(0,1fr)}
+ .js #sede{height:420vh}
+ .js .pin .wrap{display:block;padding:0;max-width:none}
+ .js .cuad{position:absolute;top:0;left:0;width:100%;height:100%;max-height:none}
+ .js .cuad>img{width:100%;aspect-ratio:auto}
+ .js .cuad::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(11,11,11,.5),rgba(11,11,11,0) 22%,rgba(11,11,11,0) 42%,rgba(11,11,11,.94) 86%)}
+ .js .cap{position:absolute;z-index:1;top:0;left:18px;right:18px;height:100vh;height:100svh}
+ .js .cap li{top:auto;bottom:100px;transform:translateY(24px)}.js .cap li.ve{transform:none}
+ .cap h2,.cap h3{font-size:clamp(42px,13vw,60px)}
+ .js .cap a{display:none}
+}
 </style>
-<section id="sede">
-<div class="wrap"><h2>Mirá el lugar antes de venir</h2></div>
-<figure class="f1"><img src="img/bancos-g.webp" loading="lazy" width="1440" height="1000" alt="Salón de Iron House con las máquinas a los costados y los discos en el medio"></figure>
-<div class="wrap duo">
-<div><figure class="p1"><img src="img/sala.webp" loading="lazy" width="720" height="960" alt="Grupo conversando entre las máquinas y los bancos del salón"></figure><div class="tx"><h3>No entrenás solo</h3><p>Los dueños son entrenadores y están en el gym. Te arman el plan y te corrigen mientras entrenás.</p></div></div>
-<div><figure class="p2"><img src="img/cardio.webp" loading="lazy" width="1085" height="814" alt="Cintas y bicicletas frente al ventanal que da a la calle"></figure><div class="tx"><h3>Cardio frente al ventanal</h3><p>Cintas y bicis con luz natural y vista a la calle.</p></div></div>
-</div></section>
+<section id="sede"><div class="pin"><div class="wrap">
+<ul class="cap" id="cap">
+<li class="ve"><h2>Entrá a conocerlo</h2><p>Esta es la entrada, sobre Hipólito Yrigoyen. Seguí bajando y recorré el gym por dentro.</p><a href="#planes">Ir directo a los precios</a></li>
+<li><h3>Cardio al frente</h3><p>Cintas, elíptico y bicis contra el ventanal.</p><a href="#planes">Ir directo a los precios</a></li>
+<li><h3>Las máquinas</h3><p>Smith, poleas y máquinas de palanca, con lugar para moverte entre una y otra.</p><a href="#planes">Ir directo a los precios</a></li>
+<li><h3>El salón</h3><p>Mancuernas, discos, bancos y peso libre.</p><a href="#planes">Ir directo a los precios</a></li>
+</ul>
+<div class="cuad" id="cuad"><img src="img/recorrido.webp" loading="lazy" decoding="async" width="600" height="1066" alt="Recorrido por Iron House: entrada, sector de cardio, máquinas y salón principal"><canvas id="cv" width="600" height="1066" aria-hidden="true"></canvas><video src="img/recorrido.mp4" poster="img/recorrido.webp" width="720" height="1280" preload="none" controls muted playsinline></video></div>
+</div></div></section>
+
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(28px,6vw,96px);align-items:center;padding-top:var(--gap)}
+.duo figure{overflow:hidden;background:var(--bg2)}.duo img{width:100%}
+.duo h2{font-size:clamp(46px,6.4vw,92px);margin-bottom:16px}
+.duo p{max-width:480px;font-size:clamp(17px,1.5vw,20px)}
+/* .js: si el script no corre, la foto se ve igual, sin movimiento */
+.js .duo img{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.js .duo .ve img{transform:none}
+@media(max-width:760px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap duo"><figure id="fsala"><img src="img/sala.webp" loading="lazy" decoding="async" width="720" height="960" alt="Grupo conversando entre las máquinas y los bancos del salón"></figure>
+<div><h2>No entrenás solo</h2><p>Los dueños son entrenadores y están en el gym. Te arman el plan y te corrigen mientras entrenás.</p></div></section>
 
 <style>
 .inc{padding:clamp(56px,7vw,96px) 0 0}
@@ -138,13 +175,13 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .ph{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:36px}
 .tg{display:flex;border:2px solid var(--ink);border-radius:var(--r);overflow:hidden}
 .tg button{border:0;background:none;color:var(--ink);font:700 15px Montserrat,sans-serif;min-height:48px;padding:0 20px;transition:background .2s,color .2s}
-.tg button:hover{background:#2a2926}.tg button[aria-pressed=true]{background:var(--ink);color:#0b0b0b}
+.tg button[aria-pressed=true]{background:var(--ink);color:#0b0b0b}
 .tg button:focus-visible{outline-offset:-5px;outline-color:#8a6f00}
 .pg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);grid-template-rows:1fr 1fr;gap:16px}
 .pl{background:var(--bg2);border-radius:var(--r);padding:clamp(24px,2.6vw,36px);display:grid;gap:14px;align-content:space-between}
 .pl h3{font-size:30px}
 .pl .n{font:400 clamp(58px,6vw,84px)/1 var(--d);font-variant-numeric:tabular-nums}
-.pl .n small{font:650 17px Montserrat,sans-serif;margin-left:8px}
+.pl .n span{display:inline-block}.pl .n small{font:650 17px Montserrat,sans-serif;margin-left:8px}
 .pl p{color:var(--mute);font-size:16px}.pl p b{color:var(--ink)}
 .pl .ft{display:flex;gap:16px 24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .pl .ft p{flex:1 1 200px}
@@ -185,7 +222,7 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .sg>div{padding:clamp(56px,8vw,120px) max(clamp(18px,4vw,40px),calc((100vw - 1240px)/2 + 40px)) clamp(56px,8vw,120px) clamp(24px,5vw,80px);align-self:center}
 .sg h2{font-size:clamp(46px,6.2vw,92px)}
 .sg p{margin:20px 0 28px;max-width:540px;font-size:18px}
-.sg .o{color:#0b0b0b}.sg .o:hover{background:#0b0b0b;color:var(--ink)}
+.sg .o{color:#0b0b0b}
 .sg :focus-visible{outline-color:#0b0b0b}
 .bl{margin-top:40px;padding-top:20px;border-top:2px solid #0b0b0b}
 .bl h3{font-size:24px;margin-bottom:10px}.bl p{margin:0;max-width:none;font-size:16px;line-height:1.75;font-weight:600;color:#3a3731}
@@ -207,15 +244,17 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .ob summary::-webkit-details-marker{display:none}
 .ob summary:hover,.ob[open] summary{color:var(--ink)}
 .ob>div{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);align-items:center;padding:6px 0 40px}
-.ob img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.ob img{background:var(--bg2);width:100%;aspect-ratio:3/2;object-fit:cover}
+.ob[open]>div,.fq[open]>p{animation:abre .35s cubic-bezier(.16,1,.3,1)}
+@keyframes abre{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .ob p{font-size:clamp(17px,1.6vw,20px);margin-bottom:24px;max-width:480px}
 @media(max-width:760px){.ob>div{grid-template-columns:1fr}.ob .btn{width:100%}}
 </style>
 <section id="objetivos"><div class="wrap"><h2>¿Para qué querés entrenar?</h2>
-<details class="ob" name="ob" open><summary>Ganar músculo</summary><div><img src="img/salon-m.webp" loading="lazy" width="1100" height="825" alt="Máquinas y discos del salón"><div><p>Te armamos una rutina según tu nivel y objetivo, y la técnica la corregimos en sala.</p><a class="btn o wa" data-m="Hola! Quiero ganar músculo. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero ganar músculo</a></div></div></details>
-<details class="ob" name="ob"><summary>Bajar grasa</summary><div><img src="img/cardio.webp" loading="lazy" width="1085" height="814" alt="Sector de cardio"><div><p>Combinamos musculación con cardio. Además, la dueña del gym es nutricionista y te puede orientar con la alimentación.</p><a class="btn o wa" data-m="Hola! Quiero bajar grasa. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero bajar grasa</a></div></div></details>
+<details class="ob" name="ob" open><summary>Ganar músculo</summary><div><img src="img/f-maquinas.webp" loading="lazy" decoding="async" width="640" height="375" alt="Banco en la máquina Smith, con las máquinas de palanca al fondo"><div><p>Te armamos una rutina según tu nivel y objetivo, y la técnica la corregimos en sala.</p><a class="btn o wa" data-m="Hola! Quiero ganar músculo. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero ganar músculo</a></div></div></details>
+<details class="ob" name="ob"><summary>Bajar grasa</summary><div><img src="img/f-cardio.webp" loading="lazy" decoding="async" width="640" height="377" alt="Cintas y bicicletas frente al ventanal, con vista a la avenida"><div><p>Combinamos musculación con cardio. Además, la dueña del gym es nutricionista y te puede orientar con la alimentación.</p><a class="btn o wa" data-m="Hola! Quiero bajar grasa. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero bajar grasa</a></div></div></details>
 <details class="ob" name="ob"><summary>Ganar fuerza</summary><div><img src="img/peso.webp" loading="lazy" width="900" height="1096" alt="Mancuernas sobre el piso de Iron House"><div><p>Tenés mancuernas, discos, bancos y poleas. Te ayudamos a subir cargas con técnica.</p><a class="btn o wa" data-m="Hola! Quiero ganar fuerza. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero ganar fuerza</a></div></div></details>
-<details class="ob" name="ob"><summary>Empezar de cero</summary><div><img src="img/bancos.webp" loading="lazy" width="720" height="660" alt="Bancos y máquinas del salón"><div><p>Si nunca pisaste un gimnasio, te mostramos cómo se usa cada máquina y salís con un plan hecho para vos.</p><a class="btn o wa" data-m="Hola! Nunca fui a un gimnasio y quiero empezar. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero empezar</a></div></div></details>
+<details class="ob" name="ob"><summary>Empezar de cero</summary><div><img src="img/f-salon.webp" loading="lazy" decoding="async" width="640" height="376" alt="Salón principal con mancuernas, bancos y poleas"><div><p>Si nunca pisaste un gimnasio, te mostramos cómo se usa cada máquina y salís con un plan hecho para vos.</p><a class="btn o wa" data-m="Hola! Nunca fui a un gimnasio y quiero empezar. ¿Cómo arranco en Iron House?" href="https://wa.me/5491128249352">Quiero empezar</a></div></div></details>
 </div></section>
 
 <style>
@@ -223,7 +262,6 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 .rh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
 .rh div{display:flex;gap:10px}
 .rh button{width:52px;height:52px;border:2px solid var(--ink);border-radius:var(--r);background:none;color:var(--ink);font:700 22px/1 Montserrat,sans-serif;transition:background .2s,color .2s}
-.rh button:hover{background:var(--ink);color:#0b0b0b}
 .rr{display:flex;gap:clamp(28px,4vw,64px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .rr::-webkit-scrollbar{display:none}
 .rr li{flex:0 0 min(84%,500px);scroll-snap-align:start;border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:18px}
@@ -307,6 +345,10 @@ h2{font-size:clamp(46px,7.4vw,104px)}
 </style>
 <div class="bar" id="bar"><a class="btn o" href="#planes">Ver precios</a><a class="btn y wa" data-m="Hola! Quiero info para entrenar en Iron House." href="https://wa.me/5491128249352">WhatsApp</a></div>
 
+<style>
+/* Efectos de mouse solo donde hay mouse: en pantallas táctiles el color quedaba pegado después de tocar */
+@media(hover:hover){.y:hover{background:#ffe98a}.o:hover{background:var(--ink);color:#0b0b0b}.k:hover{background:#33312c}.sg .o:hover{background:#0b0b0b;color:var(--ink)}.rh button:hover{background:var(--ink);color:#0b0b0b}.tg button:not([aria-pressed=true]):hover{background:#2a2926}}
+</style>
 <script>
 {
 const PIXEL_ID='';   // ID del píxel de Meta. Con el número cargado, mide visitas y clics a WhatsApp.
@@ -328,25 +370,66 @@ if(PIXEL_ID){
 /* ---------- Planes ---------- */
 const MES=69999;
 const PL={s:{k:'semestral',mo:6,q:54999,u:239999},t:{k:'trimestral',mo:3,q:59999,u:149999}};
-const shown={s:39999,t:49999};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const count=(k,to)=>{const el=$(`[data-n=${k}]`),from=shown[k],t0=performance.now();shown[k]=to;
- const step=t=>{if(shown[k]!==to)return;const p=reduce?1:Math.min(1,(t-t0)/450),e=1-(1-p)**3;el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const price=(k,v)=>{const el=$(`[data-n=${k}]`),t=fmt(v);if(el.textContent===t)return;el.textContent=t;
+ if(!reduce&&el.animate)el.animate([{opacity:0,transform:'translateY(.22em)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.16,1,.3,1)'})};
 const setMode=u=>{
  $('#t1').setAttribute('aria-pressed',u);$('#tc').setAttribute('aria-pressed',!u);
  for(const k in PL){const p=PL[k],total=u?p.u:p.q*p.mo,save=MES*p.mo-total;
-  count(k,u?Math.floor(p.u/p.mo):p.q);
+  price(k,u?Math.floor(p.u/p.mo):p.q);
   $(`[data-t=${k}]`).innerHTML=(u?`<b>Pagás ${fmt(p.u)} una sola vez</b>, en efectivo o transferencia. `:`<b>${p.mo} cuotas de ${fmt(p.q)} sin interés</b>, con tarjeta de crédito. Total ${fmt(total)}. `)+(k==='s'?`Ahorrás ${fmt(save)} contra ${p.mo} meses sueltos.`:'Inscripción y llavero bonificados.');
   $(`[data-w=${k}]`).dataset.m=`Hola! Quiero anotarme en el plan ${p.k}, `+(u?`en 1 pago de ${fmt(p.u)}.`:`en ${p.mo} cuotas de ${fmt(p.q)}.`);
  }links()};
 $('#t1').onclick=()=>setMode(true);$('#tc').onclick=()=>setMode(false);setMode(true);
 
 /* ---------- Reseñas ---------- */
-$$('[data-r]').forEach(b=>b.onclick=()=>{const l=$('#'+b.dataset.r),step=l.children[1].offsetLeft-l.children[0].offsetLeft;l.scrollBy({left:b.dataset.d*step,behavior:reduce?'auto':'smooth'})});
+$$('[data-r]').forEach(b=>b.onclick=()=>{const l=$('#'+b.dataset.r),step=l.children[1].offsetLeft-l.children[0].offsetLeft;
+ const left=(Math.round(l.scrollLeft/step)+Number(b.dataset.d))*step;
+ try{l.scrollTo({left,behavior:reduce?'auto':'smooth'})}catch(e){l.scrollLeft=left}});
 
-/* ---------- Barra superior y barra de acción en celular ---------- */
-const chrome=()=>{$('#nav').classList.toggle('s',scrollY>innerHeight*.6);$('#bar').classList.toggle('on',scrollY>innerHeight*.6)};
-addEventListener('scroll',chrome,{passive:true});chrome();
+/* ---------- Objetivos: uno abierto por vez (los navegadores viejos ignoran name="ob") ---------- */
+const obs=$$('.ob');obs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)obs.forEach(o=>{if(o!==d&&o.open)o.open=false})}));
+
+/* ---------- Lo que depende del scroll: el navegador avisa, no se calcula nada en cada movimiento ---------- */
+const hero=$('#inicio'),bars=on=>{$('#nav').classList.toggle('s',on);$('#bar').classList.toggle('on',on)};
+if('IntersectionObserver'in window){
+ new IntersectionObserver(e=>bars(!e[e.length-1].isIntersecting),{rootMargin:'-40% 0px 0px 0px'}).observe(hero);
+ new IntersectionObserver(e=>hero.classList.toggle('off',!e[e.length-1].isIntersecting)).observe(hero);
+ if(!reduce&&window.fetch&&window.ReadableStream)recorrido();
+}else bars(true);
+
+/* ---------- Recorrido ----------
+   recorrido.bin trae 120 cuadros en un solo pedido: primero 1 de cada 8 y despues los que faltan,
+   asi el recorrido anda enseguida y se va poniendo mas fluido. Se empieza a bajar cuando la persona desliza por primera vez. */
+function recorrido(){
+ const root=document.documentElement,sec=$('#sede'),cv=$('#cv'),li=$$('#cap li'),ctx=cv.getContext('2d');if(!ctx)return;
+ root.classList.add('js');
+ const F=[];let N=120,cur=0,shown=-1,want=-1,step=-1,raf=0,near=false,started=false;
+ const best=i=>{for(let d=0;d<N;d++){if(F[i-d])return i-d;if(F[i+d])return i+d}return -1};
+ const paint=i=>{const f=F[i];
+  if(f.ok){if(i!==shown){ctx.drawImage(f,0,0,cv.width,cv.height);shown=i;cv.classList.add('on')}return}
+  if(!f.w){f.w=true;const ok=()=>{f.ok=true;wake()};f.decode?f.decode().then(ok,ok):f.complete?ok():f.onload=ok}};
+ const draw=()=>{raf=0;const b=sec.getBoundingClientRect(),g=Math.min(1,Math.max(0,-b.top/(b.height-innerHeight)));
+  cur+=(g-cur)*.2;if(Math.abs(g-cur)<.0006)cur=g;
+  const s=cur<.07?0:cur<.32?1:cur<.68?2:3;if(s!==step){step=s;li.forEach((l,j)=>l.classList.toggle('ve',j===s))}
+  want=best(Math.round(cur*(N-1)));
+  if(want>=0){paint(want);for(let k=1;k<4;k++){const n=F[want+(g>=cur?k:-k)];if(n&&!n.ok)paint(want+(g>=cur?k:-k))}}
+  if(cur!==g)wake()};
+ const wake=()=>{if(!raf&&near)raf=requestAnimationFrame(draw)};
+ const load=async()=>{const net=navigator.connection||{},max=net.saveData||/2g|3g/.test(net.effectiveType||'')?30:N;
+  const rd=(await fetch('img/recorrido.bin')).body.getReader();let buf=new Uint8Array(0),head=true,n=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;
+   const j=new Uint8Array(buf.length+value.length);j.set(buf);j.set(value,buf.length);let p=0;const dv=new DataView(j.buffer);
+   if(head){if(j.length<10){buf=j;continue}N=dv.getUint16(4,true);p=10;head=false}
+   while(j.length-p>=6){const i=dv.getUint16(p,true),len=dv.getUint32(p+2,true);if(j.length-p-6<len)break;
+    const im=new Image();im.src=URL.createObjectURL(new Blob([j.subarray(p+6,p+6+len)],{type:'image/webp'}));F[i]=im;p+=6+len;n++;
+    if(n===1||n%15===0)wake();if(n>=max){rd.cancel();return}}
+   buf=j.slice(p)}wake()};
+ const start=()=>{if(near&&!started&&scrollY>10){started=true;load().catch(()=>{})}};
+ new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;start();wake()},{rootMargin:'60% 0px 60% 0px'}).observe(sec);
+ addEventListener('scroll',()=>{start();wake()},{passive:true});addEventListener('resize',()=>{shown=-1;wake()});
+ const io=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');io.unobserve(e.target)}}),{threshold:.15});io.observe($('#fsala'));
+}
 }
 </script>
 </body>
